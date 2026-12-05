@@ -1,0 +1,26 @@
+{
+  "name": "clone-tabnews-ai",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adrianosisinfo/clone-tabnews-ai.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/adrianosisinfo/clone-tabnews-ai/issues"
+  },
+  "homepage": "https://github.com/adrianosisinfo/clone-tabnews-ai#readme",
+  "dependencies": {
+    "next": "16.2.12",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
