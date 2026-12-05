@@ -1,12 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const MENSAGEM = "Estamos trabalhando na sua pesquisa, aguarde um sinal de fumaça.";
 
 export default function Home() {
   const [termo, setTermo] = useState("");
   const [resposta, setResposta] = useState("");
+  const [escuro, setEscuro] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("escuro", escuro);
+  }, [escuro]);
 
   function pesquisar() {
     setResposta(termo.trim() ? MENSAGEM : "");
@@ -14,6 +19,17 @@ export default function Home() {
 
   return (
     <>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={escuro}
+        aria-label="Modo escuro"
+        className="alternar-tema"
+        onClick={() => setEscuro(!escuro)}
+      >
+        <span className="trilho" />
+      </button>
+
       <div className="logo" aria-label="Gugo">
         <span>G</span><span>u</span><span>g</span><span>o</span>
       </div>
