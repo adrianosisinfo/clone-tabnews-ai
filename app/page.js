@@ -1,14 +1,19 @@
 import Confete from "./componentes/Confete";
 
-// Lê o total a cada acesso, sem cache
-export const dynamic = "force-dynamic";
+// Gera a página estática e a regenera em segundo plano no máximo a cada
+// 60 segundos (ISR): o visitante recebe HTML pronto, sem esperar a API do TabNews
+export const revalidate = 60;
+
+// Tempo máximo de espera pela API, para uma lentidão dela não travar a página
+const TEMPO_LIMITE_DA_API_MS = 3000;
 
 const URL_TABNEWS = "https://www.tabnews.com.br";
 
 async function buscarTotalDeConteudos() {
   try {
     const resposta = await fetch(`${URL_TABNEWS}/api/v1/contents?strategy=new&per_page=1`, {
-      cache: "no-store",
+      next: { revalidate },
+      signal: AbortSignal.timeout(TEMPO_LIMITE_DA_API_MS),
     });
     if (!resposta.ok) return null;
 
