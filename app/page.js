@@ -1,61 +1,54 @@
-"use client";
+import Confete from "./componentes/Confete";
 
-import { useEffect, useState } from "react";
+// Lê o total a cada acesso, sem cache
+export const dynamic = "force-dynamic";
 
-const MENSAGEM = "Estamos trabalhando na sua pesquisa, aguarde um sinal de fumaça.";
+const URL_TABNEWS = "https://www.tabnews.com.br";
 
-export default function Home() {
-  const [termo, setTermo] = useState("");
-  const [resposta, setResposta] = useState("");
-  const [escuro, setEscuro] = useState(false);
+async function buscarTotalDeConteudos() {
+  try {
+    const resposta = await fetch(`${URL_TABNEWS}/api/v1/contents?strategy=new&per_page=1`, {
+      cache: "no-store",
+    });
+    if (!resposta.ok) return null;
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("escuro", escuro);
-  }, [escuro]);
-
-  function pesquisar() {
-    setResposta(termo.trim() ? MENSAGEM : "");
+    // A API informa o total no cabeçalho de paginação. A estratégia "new"
+    // conta todos os conteúdos; a padrão ("relevant") conta só os em destaque.
+    const total = Number(resposta.headers.get("x-pagination-total-rows"));
+    return Number.isFinite(total) ? total : null;
+  } catch {
+    return null;
   }
+}
+
+export default async function Home() {
+  const total = await buscarTotalDeConteudos();
 
   return (
-    <>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={escuro}
-        aria-label="Modo escuro"
-        className="alternar-tema"
-        onClick={() => setEscuro(!escuro)}
-      >
-        <span className="trilho" />
-      </button>
+    <main className="em-construcao">
+      <Confete />
 
-      <div className="logo" aria-label="Gugo">
-        <span>G</span><span>u</span><span>g</span><span>o</span>
-      </div>
+      <h1>Em Construção</h1>
+      <p className="frase">
+        Estamos neste exato momento reconstruindo o TabNews, um lugar na
+        internet para quem trabalha com tecnologia e precisa consumir conteúdos
+        com valor concreto
+      </p>
 
-      {/* Enter não envia: a resposta só aparece pelos botões */}
-      <form onSubmit={(e) => e.preventDefault()}>
-        <div className="search-box">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#9aa0a6" aria-hidden="true">
-            <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
-          </svg>
-          <input
-            type="text"
-            value={termo}
-            onChange={(e) => setTermo(e.target.value)}
-            autoComplete="off"
-            autoFocus
-            aria-label="Pesquisar"
-          />
-        </div>
-        <div className="buttons">
-          <button type="button" onClick={pesquisar}>Pesquisa</button>
-          <button type="button" onClick={pesquisar}>Estou com sorte</button>
-        </div>
-      </form>
+      <p className="total">
+        {total === null ? (
+          "Não foi possível obter o total de conteúdos publicados no TabNews."
+        ) : (
+          <>
+            <strong>{total.toLocaleString("pt-BR")}</strong> conteúdos
+            publicados no TabNews
+          </>
+        )}
+      </p>
 
-      <p id="resposta" aria-live="polite">{resposta}</p>
-    </>
+      <a href={URL_TABNEWS} target="_blank" rel="noopener noreferrer">
+        Acesse o site oficial do TabNews
+      </a>
+    </main>
   );
 }
