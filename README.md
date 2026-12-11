@@ -10,7 +10,7 @@ O clone ainda está no começo. Por enquanto, a única página é uma pesquisa d
 
 - Mostra o logo "Gugo" com as letras coloridas.
 - Tem um campo de busca e os botões **Pesquisa** e **Estou com sorte**.
-- Nenhum dos botões pesquisa de verdade. Se houver texto no campo, aparece a mensagem *"Estamos trabalhando na sua pesquisa, aguarde um sinal de fumaça."*
+- Nenhum dos botões pesquisa de verdade. Se houver texto no campo, aparece a mensagem _"Estamos trabalhando na sua pesquisa, aguarde um sinal de fumaça."_
 - Apertar Enter não faz nada: a mensagem só aparece pelos botões.
 - Um botão no canto da tela liga e desliga o **modo escuro**.
 
@@ -42,8 +42,8 @@ Depois, abra http://localhost:3000 no navegador.
 
 Outros comandos:
 
-| Comando         | O que faz                                    |
-| --------------- | -------------------------------------------- |
-| `npm run dev`   | Sobe o servidor de desenvolvimento           |
-| `npm run build` | Gera a versão de produção                    |
-| `npm run start` | Sobe a versão de produção (depois do build)  |
+| Comando         | O que faz                                   |
+| --------------- | ------------------------------------------- |
+| `npm run dev`   | Sobe o servidor de desenvolvimento          |
+| `npm run build` | Gera a versão de produção                   |
+| `npm run start` | Sobe a versão de produção (depois do build) |

@@ -14,6 +14,8 @@ Projeto de estudo: um clone do [TabNews](https://www.tabnews.com.br/) feito com 
 - `npm run dev`: servidor de desenvolvimento em http://localhost:3000
 - `npm run build`: build de produção
 - `npm run start`: sobe o build de produção
+- `npm run lint`: verifica o código com o ESLint
+- `npm run format`: formata os arquivos com o Prettier
 
 ## Convenções
 
