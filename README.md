@@ -47,3 +47,4 @@ Outros comandos:
 | `npm run dev`   | Sobe o servidor de desenvolvimento          |
 | `npm run build` | Gera a versão de produção                   |
 | `npm run start` | Sobe a versão de produção (depois do build) |
+| `npm test`      | Faz o build e roda os testes com o Vitest   |
