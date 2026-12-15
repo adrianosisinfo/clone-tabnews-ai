@@ -20,6 +20,8 @@ function criarPool() {
   const pool = new Pool({
     ...lerCredenciais(),
     connectionTimeoutMillis: 5_000,
+    // Sem este limite, uma consulta esperaria para sempre se o banco travasse
+    query_timeout: 10_000,
     idleTimeoutMillis: 5_000,
   });
 

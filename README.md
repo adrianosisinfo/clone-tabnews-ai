@@ -78,13 +78,19 @@ O Postgres fica disponível em `localhost:5432`, com as credenciais do arquivo `
 
 ### Ambientes
 
-| Ambiente        | Onde roda                     | Banco de dados                      |
-| --------------- | ----------------------------- | ----------------------------------- |
-| Desenvolvimento | Sua máquina e o CI            | Postgres no Docker                  |
-| Homologação     | Preview da Vercel, em cada PR | Uma branch da Neon para cada deploy |
-| Produção        | Deploy da `main` na Vercel    | Branch principal da Neon            |
+| Ambiente        | Onde roda                     | Banco de dados                       |
+| --------------- | ----------------------------- | ------------------------------------ |
+| Desenvolvimento | Sua máquina e o CI            | Postgres no Docker                   |
+| Homologação     | Preview da Vercel, em cada PR | Uma branch da Neon por branch do Git |
+| Produção        | Deploy da `main` na Vercel    | Branch principal da Neon             |
 
-Na Vercel, a conexão usa a variável `DATABASE_URL`, criada pela [integração com a Neon](https://neon.com/docs/guides/vercel-native-integration). Sem ela, valem as variáveis `POSTGRES_*` do `.env.development`.
+Na Vercel, a conexão usa a variável `DATABASE_URL`, criada pela [integração gerenciada pela Neon](https://neon.com/docs/guides/neon-managed-vercel-integration). O projeto precisa ser criado no painel da Neon, porque os bancos criados pela Vercel não permitem escolher o Postgres 19.
+
+Sem a `DATABASE_URL`, valem as variáveis `POSTGRES_*`. O `npm run dev` e o `npm test` leem essas variáveis do `.env.development`, mas o `npm run start` não. Para testar o build de produção com o banco local:
+
+```bash
+node --env-file=.env.development node_modules/next/dist/bin/next start
+```
 
 Outros comandos:
 

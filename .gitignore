@@ -1,4 +1,5 @@
 node_modules
 .next
-# Variáveis locais, que podem ter senhas reais
-.env*.local
+# Podem ter senhas reais. O .env.development só tem credenciais de exemplo
+.env*
+!.env.development

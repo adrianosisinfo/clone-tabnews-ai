@@ -10,6 +10,8 @@ const CONSULTA_DE_STATUS = `
       SELECT count(*)::int
       FROM pg_stat_activity
       WHERE datname = current_database()
+        -- Ignora os processos internos do Postgres, como o autovacuum
+        AND backend_type = 'client backend'
     ) AS opened_connections
 `;
 
