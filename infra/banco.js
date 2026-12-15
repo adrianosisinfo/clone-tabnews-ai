@@ -1,19 +1,36 @@
+import { attachDatabasePool } from "@vercel/functions";
 import { Pool } from "pg";
 
-function criarPool() {
-  const pool = new Pool({
+function lerCredenciais() {
+  // Na Vercel, a integração com a Neon define a DATABASE_URL
+  if (process.env.DATABASE_URL) {
+    return { connectionString: process.env.DATABASE_URL };
+  }
+
+  return {
     host: process.env.POSTGRES_HOST,
     port: process.env.POSTGRES_PORT,
     user: process.env.POSTGRES_USER,
     password: process.env.POSTGRES_PASSWORD,
     database: process.env.POSTGRES_DB,
+  };
+}
+
+function criarPool() {
+  const pool = new Pool({
+    ...lerCredenciais(),
     connectionTimeoutMillis: 5_000,
+    idleTimeoutMillis: 5_000,
   });
 
   // Sem este tratamento, a queda de uma conexão ociosa encerraria o servidor
   pool.on("error", (erro) => {
     console.error("Conexão ociosa com o banco de dados caiu:", erro);
   });
+
+  // Na Vercel, espera as conexões ociosas fecharem antes de suspender a função.
+  // Fora dela, não faz nada
+  attachDatabasePool(pool);
 
   return pool;
 }

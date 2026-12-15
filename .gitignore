@@ -1,2 +1,4 @@
 node_modules
 .next
+# Variáveis locais, que podem ter senhas reais
+.env*.local

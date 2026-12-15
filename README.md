@@ -76,6 +76,16 @@ npm run banco:sobe
 
 O Postgres fica disponível em `localhost:5432`, com as credenciais do arquivo `.env.development`. Elas são aplicadas só na criação do banco: para trocá-las depois, apague os dados com `docker compose down -v` e suba o banco de novo.
 
+### Ambientes
+
+| Ambiente        | Onde roda                     | Banco de dados                      |
+| --------------- | ----------------------------- | ----------------------------------- |
+| Desenvolvimento | Sua máquina e o CI            | Postgres no Docker                  |
+| Homologação     | Preview da Vercel, em cada PR | Uma branch da Neon para cada deploy |
+| Produção        | Deploy da `main` na Vercel    | Branch principal da Neon            |
+
+Na Vercel, a conexão usa a variável `DATABASE_URL`, criada pela [integração com a Neon](https://neon.com/docs/guides/vercel-native-integration). Sem ela, valem as variáveis `POSTGRES_*` do `.env.development`.
+
 Outros comandos:
 
 | Comando              | O que faz                                               |
