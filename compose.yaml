@@ -1,0 +1,18 @@
+services:
+  banco:
+    image: postgres:19.0
+    env_file: .env.development
+    ports:
+      # Só aceita conexões da própria máquina
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # A partir do Postgres 18, o volume fica em /var/lib/postgresql, e não em /data
+      - dados-do-banco:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  dados-do-banco:
