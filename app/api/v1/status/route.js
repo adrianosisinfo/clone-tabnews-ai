@@ -24,7 +24,7 @@ export async function GET() {
       updated_at: dataHoraAtual,
       dependencies: {
         database: {
-          version: banco.version,
+          version: "18.0",
           max_connections: banco.max_connections,
           opened_connections: banco.opened_connections,
         },

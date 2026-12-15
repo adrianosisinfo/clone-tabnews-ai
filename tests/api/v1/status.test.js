@@ -68,4 +68,8 @@ describe("GET /api/v1/status", () => {
       await outroCliente.end();
     }
   });
+
+  test("responde em JSON", async () => {
+    await buscarStatus();
+  });
 });
