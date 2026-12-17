@@ -1,4 +1,4 @@
-import { consultar } from "../../../../infra/banco";
+import { consultar } from "../../../../infra/database";
 
 // `server_version` pode trazer o pacote do sistema junto, como em
 // "19.0 (Debian 19.0-2.pgdg13+1)", por isso o `split_part`

@@ -1,4 +1,4 @@
-import Confete from "./componentes/Confete";
+import Confete from "./components/Confetti";
 
 // Gera a página estática e a regenera em segundo plano no máximo a cada
 // 60 segundos (ISR): o visitante recebe HTML pronto, sem esperar a API do TabNews

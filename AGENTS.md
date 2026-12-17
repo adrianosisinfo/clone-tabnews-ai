@@ -24,6 +24,7 @@ Projeto de estudo: um clone do [TabNews](https://www.tabnews.com.br/) feito com 
 ## Convenções
 
 - Escrever em português do Brasil: textos da interface, nomes de variáveis e funções, comentários, README e mensagens de commit.
+- Exceção: os nomes de arquivos e pastas ficam, de preferência, em inglês (ex.: `infra/database.js`).
 - Exceção: os campos das respostas da API ficam em inglês e em `snake_case` (ex.: `updated_at`).
 - Mensagens de commit no imperativo, na 3ª pessoa (ex.: "Adiciona página de cadastro").
 

@@ -30,7 +30,7 @@ app/
   page.js                 # página de pesquisa Gugo
   globals.css             # estilos, incluindo o tema escuro
 infra/
-  banco.js                # conexão com o banco de dados
+  database.js             # conexão com o banco de dados
 tests/                    # testes E2E
 ```
 
