@@ -2,9 +2,16 @@ import { attachDatabasePool } from "@vercel/functions";
 import { Pool } from "pg";
 
 function lerCredenciais() {
-  // Na Vercel, a integração com a Neon define a DATABASE_URL
+  // Na Vercel, a DATABASE_URL aponta para o banco da Neon
   if (process.env.DATABASE_URL) {
-    return { connectionString: process.env.DATABASE_URL };
+    const url = new URL(process.env.DATABASE_URL);
+
+    // Exige SSL e confere o certificado do servidor, seja qual for o modo que
+    // veio na URL. O `require`, padrão da Neon, deixará de conferir o
+    // certificado na próxima versão do `pg`
+    url.searchParams.set("sslmode", "verify-full");
+
+    return { connectionString: url.toString() };
   }
 
   return {

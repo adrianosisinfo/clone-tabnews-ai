@@ -86,6 +86,8 @@ O Postgres fica disponível em `localhost:5432`, com as credenciais do arquivo `
 
 Na Vercel, a conexão usa a variável `DATABASE_URL`, criada pela [integração gerenciada pela Neon](https://neon.com/docs/guides/neon-managed-vercel-integration). O projeto precisa ser criado no painel da Neon, porque os bancos criados pela Vercel não permitem escolher o Postgres 19.
 
+A conexão pela `DATABASE_URL` sempre usa SSL e confere o certificado do servidor (`sslmode=verify-full`), mesmo que a URL peça outro modo. Por isso, ela não serve para o Postgres do Docker, que roda sem SSL.
+
 Sem a `DATABASE_URL`, valem as variáveis `POSTGRES_*`. O `npm run dev` e o `npm test` leem essas variáveis do `.env.development`, mas o `npm run start` não. Para testar o build de produção com o banco local:
 
 ```bash
