@@ -1,2 +1,5 @@
 node_modules
 .next
+# Podem ter senhas reais. O .env.development só tem credenciais de exemplo
+.env*
+!.env.development
